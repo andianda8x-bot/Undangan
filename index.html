@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+/* COVER */
+.cover {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1520854221256-17451cc331bf') center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover h1 {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 10px;
+  color: gold;
+}
+
+/* KONTEN */
+.container {
+  padding: 40px 20px;
+}
+
+.box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.08);
+}
+
+/* GALERI */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 25px;
+  background: gold;
+  color: black;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.countdown {
+  margin-top: 15px;
+  color: lightgreen;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>Undangan Pernikahan 💍</h1>
+</div>
+
+<!-- ISI -->
+<div class="container">
+  <div class="box">
+
+    <h2>Nama Mempelai Pria & Wanita</h2>
+    <p>Dengan penuh kebahagiaan kami mengundang Anda untuk hadir dalam acara pernikahan kami</p>
+
+    <h3>Hari & Tanggal</h3>
+    <p>📅 1 April 2026</p>
+
+    <h3>Waktu</h3>
+    <p>🕘 09:00 WIB</p>
+
+    <h3>Lokasi</h3>
+    <p>📍 Alamat lengkap acara</p>
+
+    <div id="countdown" class="countdown"></div>
+
+    <a class="btn" href="https://wa.me/628XXXXXXXXXX">Konfirmasi Kehadiran</a>
+    <a class="btn" href="https://maps.google.com">Lihat Lokasi</a>
+
+  </div>
+
+  <!-- GALERI FOTO -->
+  <h2>Galeri</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+    <img src="https://images.unsplash.com/photo-1529636798458-92182e662485">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc">
+  </div>
+
+</div>
+
+<!-- MUSIK -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+// COUNTDOWN
+var targetDate = new Date("2026-04-01 09:00:00").getTime();
+
+setInterval(function() {
+  var now = new Date().getTime();
+  var distance = targetDate - now;
+
+  var d = Math.floor(distance / (1000*60*60*24));
+  var h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  var m = Math.floor((distance%(1000*60*60))/(1000*60));
+
+  document.getElementById("countdown").innerHTML =
+  "Menuju hari bahagia: " + d + " hari " + h + " jam " + m + " menit";
+}, 1000);
+</script>
+
+</body>
+</html>
