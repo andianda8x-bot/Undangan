@@ -7,69 +7,63 @@
 
 <style>
 body {
-  margin: 0;
+  margin:0;
   font-family: 'Segoe UI', sans-serif;
-  background: black;
-  color: white;
-  text-align: center;
+  background:black;
+  color:white;
+  text-align:center;
 }
 
-/* COVER */
 .cover {
-  height: 100vh;
-  background: url('https://images.unsplash.com/photo-1520854221256-17451cc331bf') center/cover;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1520854221256-17451cc331bf') center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
-.cover h1 {
-  background: rgba(0,0,0,0.6);
-  padding: 20px;
-  border-radius: 10px;
-  color: gold;
+.cover-box {
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:15px;
 }
 
-/* KONTEN */
+.btn {
+  margin-top:15px;
+  padding:10px 20px;
+  background:gold;
+  color:black;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
 .container {
-  padding: 40px 20px;
+  padding:40px 20px;
 }
 
-.box {
-  margin-top: 20px;
-  padding: 20px;
-  border-radius: 15px;
-  background: rgba(255,255,255,0.08);
+img.profile {
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
 }
 
-/* GALERI */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
 }
 
 .gallery img {
-  width: 100%;
-  border-radius: 10px;
-}
-
-/* BUTTON */
-.btn {
-  display: inline-block;
-  margin: 10px;
-  padding: 12px 25px;
-  background: gold;
-  color: black;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
+  width:100%;
+  border-radius:10px;
 }
 
 .countdown {
-  margin-top: 15px;
-  color: lightgreen;
+  margin-top:15px;
+  color:lightgreen;
 }
 </style>
 </head>
@@ -77,65 +71,76 @@ body {
 <body>
 
 <!-- COVER -->
-<div class="cover">
-  <h1>Undangan Pernikahan 💍</h1>
+<div class="cover" id="cover">
+  <div class="cover-box">
+    <h2>Undangan Pernikahan</h2>
+    <p id="guest"></p>
+    <button class="btn" onclick="openInvite()">Buka Undangan</button>
+  </div>
 </div>
 
 <!-- ISI -->
+<div id="content" style="display:none">
+
 <div class="container">
-  <div class="box">
+  <h1>Nama Pria & Wanita</h1>
+  <p>Kami mengundang Anda untuk hadir di hari bahagia kami</p>
 
-    <h2>Nama Mempelai Pria & Wanita</h2>
-    <p>Dengan penuh kebahagiaan kami mengundang Anda untuk hadir dalam acara pernikahan kami</p>
+  <img class="profile" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486">
+  <img class="profile" src="https://images.unsplash.com/photo-1519741497674-611481863552">
 
-    <h3>Hari & Tanggal</h3>
-    <p>📅 1 April 2026</p>
+  <h3>📅 1 April 2026</h3>
+  <h3>🕘 09:00 WIB</h3>
+  <p>📍 Lokasi Acara</p>
 
-    <h3>Waktu</h3>
-    <p>🕘 09:00 WIB</p>
+  <div class="countdown" id="countdown"></div>
 
-    <h3>Lokasi</h3>
-    <p>📍 Alamat lengkap acara</p>
+  <a class="btn" href="https://wa.me/628XXXXXXXXXX">Konfirmasi</a>
 
-    <div id="countdown" class="countdown"></div>
-
-    <a class="btn" href="https://wa.me/628XXXXXXXXXX">Konfirmasi Kehadiran</a>
-    <a class="btn" href="https://maps.google.com">Lihat Lokasi</a>
-
-  </div>
-
-  <!-- GALERI FOTO -->
   <h2>Galeri</h2>
   <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc">
     <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486">
     <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
-    <img src="https://images.unsplash.com/photo-1529636798458-92182e662485">
-    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc">
   </div>
+</div>
 
 </div>
 
 <!-- MUSIK -->
-<audio autoplay loop>
+<audio id="music" loop>
   <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
 </audio>
 
 <script>
+// AMBIL NAMA TAMU
+const urlParams = new URLSearchParams(window.location.search);
+const guest = urlParams.get('to');
+document.getElementById("guest").innerText = guest ? "Kepada: " + guest : "";
+
+// BUKA UNDANGAN
+function openInvite(){
+  document.getElementById("cover").style.display="none";
+  document.getElementById("content").style.display="block";
+  document.getElementById("music").play();
+}
+
 // COUNTDOWN
 var targetDate = new Date("2026-04-01 09:00:00").getTime();
 
-setInterval(function() {
+setInterval(function(){
   var now = new Date().getTime();
   var distance = targetDate - now;
 
-  var d = Math.floor(distance / (1000*60*60*24));
+  var d = Math.floor(distance/(1000*60*60*24));
   var h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
   var m = Math.floor((distance%(1000*60*60))/(1000*60));
 
   document.getElementById("countdown").innerHTML =
-  "Menuju hari bahagia: " + d + " hari " + h + " jam " + m + " menit";
-}, 1000);
+  "Menuju hari bahagia: "+d+" hari "+h+" jam "+m+" menit";
+},1000);
 </script>
 
 </body>
-</html>
+  </html>
